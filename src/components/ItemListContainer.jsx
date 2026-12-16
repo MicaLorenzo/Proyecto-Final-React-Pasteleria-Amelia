@@ -1,18 +1,16 @@
 import productos from '../data/productos';
+import Item from './Item';
 
 function ItemListContainer() {
-    return(
-        <main className="catalogo">
+    return (
+        <main className='catalogo'>
             <h2>Nuestros Productos</h2>
-            <ul>
-                {productos.map((producto)=> (
-                    <li key={producto.id}>
-                        {producto.nombre} - ${producto.precio}
-                    </li>
+            <div className="grilla"> 
+                {productos.map((producto) => (
+                    <Item key={producto.id} producto={producto} />
                 ))}
-            </ul>
+            </div>
         </main>
-    );
+    )
 }
-
 export default ItemListContainer;
