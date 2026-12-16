@@ -1,7 +1,12 @@
 import { useState } from 'react';
 
-function ItemCount({ stock }) {
+function ItemCount({ stock, onAgregar }) {
   const [cantidad, setCantidad] = useState(1);
+
+  function agregar() {
+    onAgregar(cantidad);
+    setCantidad(1);
+  }
 
   return (
     <div className="contador">
@@ -21,6 +26,9 @@ function ItemCount({ stock }) {
         aria-label="Sumar uno"
       >
         +
+      </button>
+      <button className="boton" onClick={agregar}>
+        Agregar al carrito
       </button>
     </div>
   );

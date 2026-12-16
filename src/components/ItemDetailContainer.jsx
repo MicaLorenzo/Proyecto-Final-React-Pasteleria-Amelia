@@ -1,9 +1,12 @@
 import { useParams, Link } from 'react-router-dom';
 import productos from '../data/productos';
+import { useCart } from '../context/CartContext';
 import ItemCount from './ItemCount';
 
 function ItemDetailContainer() {
   const { id } = useParams();
+  const { carrito, agregarProducto } = useCart();
+
   const producto = productos.find((producto) => String(producto.id) === id);
 
   if (!producto) {
@@ -15,6 +18,10 @@ function ItemDetailContainer() {
     );
   }
 
+  const itemEnCarrito = carrito.find((item) => item.id === producto.id);
+  const enCarrito = itemEnCarrito ? itemEnCarrito.cantidad : 0;
+  const disponible = producto.stock - enCarrito;
+
   return (
     <main className="catalogo detalle">
       <img src={producto.imagen} alt={producto.nombre} />
@@ -22,8 +29,18 @@ function ItemDetailContainer() {
         <h2>{producto.nombre}</h2>
         <p>{producto.descripcion}</p>
         <p className="precio">${producto.precio.toLocaleString('es-AR')}</p>
-        <p>Stock disponible: {producto.stock}</p>
-        <ItemCount stock={producto.stock} />
+        <p>Stock disponible: {disponible}</p>
+
+        {enCarrito > 0 && <p>Tenés {enCarrito} en el carrito.</p>}
+
+        {disponible > 0 ? (
+          <ItemCount
+            stock={disponible}
+            onAgregar={(cantidad) => agregarProducto(producto, cantidad)}
+          />
+        ) : (
+          <p>Ya agregaste todo el stock disponible.</p>
+        )}
       </div>
     </main>
   );

@@ -1,10 +1,14 @@
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
-function CartWidget () {
-    return (
-        <Link to="/carrito" aria-label="Ver carrito">
-        🛒 0 
-        </Link>
-    );
+function CartWidget() {
+  const { cantidadTotal } = useCart();
+
+  return (
+    <Link to="/carrito" aria-label="Ver carrito">
+      🛒 {cantidadTotal}
+    </Link>
+  );
 }
+
 export default CartWidget;
