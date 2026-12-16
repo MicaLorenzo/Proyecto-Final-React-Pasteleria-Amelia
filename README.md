@@ -1,16 +1,39 @@
-# React + Vite
+# Pastelería Amelia
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+E-commerce de tortas, tartas y postres artesanales. Es el proyecto final del curso de React y se desarrolla por etapas.
 
-Currently, two official plugins are available:
+## Tecnologías utilizadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- JavaScript
+- Vite
+- CSS
+- Git y GitHub
 
-## React Compiler
+## Cómo instalar y ejecutar el proyecto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Clonar el repositorio:
 
-## Expanding the Oxlint configuration
+```bash
+git clone https://github.com/MicaLorenzo/pasteleria-amelia.git
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+2. Entrar a la carpeta:
+
+```bash
+cd pasteleria-amelia
+```
+
+3. Instalar las dependencias:
+
+```bash
+npm install
+```
+
+4. Ejecutar el proyecto:
+
+```bash
+npm run dev
+```
+
+5. Abrir en el navegador la dirección que muestra la terminal (normalmente `http://localhost:5173`).
