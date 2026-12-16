@@ -55,3 +55,28 @@ body{
   background-color: white;
   font-weight: bold;
 }
+.titulo {
+  text-transform: capitalize;
+}
+.boton {
+  display: inline-block;
+  background-color: #4a2c2a;
+  color: white;
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  margin-bottom: 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.detalle{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+.detalle img {
+  width: 100%;
+  border-radius: 12px;
+  
+}
