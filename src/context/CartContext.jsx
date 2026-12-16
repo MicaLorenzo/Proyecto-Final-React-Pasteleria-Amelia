@@ -25,10 +25,28 @@ export function CartProvider({ children }) {
     }
   }
 
+  function eliminarProducto(id) {
+    setCarrito(carrito.filter((item) => item.id !== id));
+  }
+
+  function vaciarCarrito() {
+    setCarrito([]);
+  }
+
   const cantidadTotal = carrito.reduce((total, item) => total + item.cantidad, 0);
+  const precioTotal = carrito.reduce((total, item) => total + item.precio * item.cantidad, 0);
 
   return (
-    <CartContext.Provider value={{ carrito, agregarProducto, cantidadTotal }}>
+    <CartContext.Provider
+      value={{
+        carrito,
+        agregarProducto,
+        eliminarProducto,
+        vaciarCarrito,
+        cantidadTotal,
+        precioTotal,
+      }}
+    >
       {children}
     </CartContext.Provider>
   );

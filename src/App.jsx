@@ -1,8 +1,9 @@
-import ItemDetailContainer from './components/ItemDetailContainer';
 import { Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
-import ItemListContainer from './components/ItemListContainer';
 import Footer from './components/Footer';
+import ItemListContainer from './components/ItemListContainer';
+import ItemDetailContainer from './components/ItemDetailContainer';
+import Cart from './components/Cart';
 
 function App() {
   return (
@@ -12,9 +13,17 @@ function App() {
         <Route path="/" element={<ItemListContainer />} />
         <Route path="/categoria/:categoria" element={<ItemListContainer />} />
         <Route path="/producto/:id" element={<ItemDetailContainer />} />
-        <Route path="*" element={<h2>No encontramos esta página</h2>} />
+        <Route path="/carrito" element={<Cart />} />
+        <Route
+          path="*"
+          element={
+            <main className="catalogo">
+              <h2>No encontramos esta página</h2>
+            </main>
+          }
+        />
       </Routes>
-      <footer />
+      <Footer />
     </div>
   );
 }

@@ -287,3 +287,37 @@ p {
     padding: 0.4rem 0.7rem;
   }
 }
+/* ---------- Carrito ---------- */
+
+.carrito-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  background-color: var(--color-tarjeta);
+}
+
+.carrito-item img {
+  width: 100px;
+  height: 100px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.carrito-datos {
+  flex: 1;
+  min-width: 150px;
+}
+
+.carrito-total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
