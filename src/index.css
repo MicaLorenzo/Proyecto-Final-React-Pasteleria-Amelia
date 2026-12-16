@@ -39,3 +39,19 @@ body{
 .precio {
   font-weight: bold;
 }
+.navbar{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.navbar a {
+  color: #4a2c2a;
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+}
+.navbar a.active {
+  background-color: white;
+  font-weight: bold;
+}
