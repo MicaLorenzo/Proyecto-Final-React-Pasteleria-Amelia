@@ -1,5 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import productos from '../data/productos';
+import ItemCount from './ItemCount';
 
 function ItemDetailContainer() {
   const { id } = useParams();
@@ -22,6 +23,7 @@ function ItemDetailContainer() {
         <p>{producto.descripcion}</p>
         <p className="precio">${producto.precio.toLocaleString('es-AR')}</p>
         <p>Stock disponible: {producto.stock}</p>
+        <ItemCount stock={producto.stock} />
       </div>
     </main>
   );

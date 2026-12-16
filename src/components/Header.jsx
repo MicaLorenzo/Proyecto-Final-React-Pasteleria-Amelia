@@ -1,10 +1,13 @@
+import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
 
 function Header() {
   return (
     <header className="header">
-      <h1>Pastelería Amelia</h1>
-      <p>Tortas y postres artesanales</p>
+      <Link to="/" className="marca">
+        <img src="/logo-header.png" alt="" className="logo" />
+        <h1>Pastelería Amelia</h1>
+      </Link>
       <Navbar />
     </header>
   );

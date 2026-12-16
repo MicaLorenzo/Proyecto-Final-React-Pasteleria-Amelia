@@ -1,82 +1,289 @@
-*{
+/* ---------- Colores y fuentes de Pastelería Amelia ---------- */
+
+:root {
+  --crema: #efe6da;
+  --color-tarjeta: #dad5cd;
+  --color-resaltado: #faf7f6;
+  --color-principal: #996e80;
+  --color-principal-oscuro: #35201a;
+  --rosa: #c08081;
+  --color-texto: #4b2e24;
+  --borde: #faf8f5;
+
+  --fuente-titulos: "Gloock", Georgia, serif;
+  --fuente-texto: "Hanken Grotesk", system-ui, sans-serif;
+
+  --ancho-maximo: 1160px;
+}
+
+/* ---------- Base ---------- */
+
+* {
   box-sizing: border-box;
-
 }
 
-body{
+body {
   margin: 0;
-  background-color: #fff7f3;
-  color: #4a2c2a;
-  font-family: system-ui, sans-serif;
+  background-color: var(--crema);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: 1.0625rem;
+  line-height: 1.55;
 }
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-texto);
+  outline-offset: 2px;
+}
+
+/* ---------- Encabezado ---------- */
+
 .header {
-  background-color: #f6c9c9;
-  padding: 1.5rem 1rem;
-  text-align: center;
-}
-.catalogo {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 1rem;
-}
-.grilla {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1rem;
-}
-.tarjeta{
-  background-color: white;
-  border-radius: 12px;
-  overflow: hidden;
-  text-align: center;
-  box-shadow: 0 2px 8px rgba(74, 44, 42, 0.15);
-}
-.tarjeta img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-}
-.precio {
-  font-weight: bold;
-}
-.navbar{
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.6rem 1.5rem;
+  background-color: var(--color-principal);
 }
-.navbar a {
-  color: #4a2c2a;
-  text-decoration: none;
-  padding: 0.5rem 0.75rem;
-  border-radius: 8px;
+
+/* Borde con ondas, debajo del encabezado */
+.header::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: radial-gradient(circle at 14px 0, var(--color-principal) 13.5px, transparent 14px) 0 0 / 28px 14px repeat-x;
+  pointer-events: none;
 }
-.navbar a.active {
-  background-color: white;
-  font-weight: bold;
-}
-.titulo {
-  text-transform: capitalize;
-}
-.boton {
-  display: inline-block;
-  background-color: #4a2c2a;
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   color: white;
   text-decoration: none;
-  padding: 0.6rem 1.2rem;
-  margin-bottom: 1rem;
+}
+
+.marca h1 {
+  font-size: 1.45rem;
+}
+
+.logo {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+}
+
+/* ---------- Menú ---------- */
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.navbar a {
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.navbar a:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.navbar a.active {
+  background-color: var(--color-resaltado);
+  color: var(--color-texto);
+}
+
+/* ---------- Catálogo ---------- */
+
+.catalogo {
+  max-width: var(--ancho-maximo);
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+.titulo {
+  margin-bottom: 1.5rem;
+}
+
+.titulo::first-letter {
+  text-transform: uppercase;
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  overflow: hidden;
+  padding-bottom: 1.25rem;
+  border: 1px solid var(--borde);
+  border-radius: 20px;
+  background-color: var(--color-tarjeta);
+}
+
+.tarjeta img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.tarjeta h3,
+.tarjeta p,
+.tarjeta .boton {
+  margin-left: 1.25rem;
+  margin-right: 1.25rem;
+}
+
+.tarjeta h3 {
+  margin-top: 0.5rem;
+}
+
+.tarjeta .boton {
+  margin-top: auto;
+}
+
+.precio {
+  font-family: var(--fuente-titulos);
+  font-size: 1.6rem;
+}
+
+/* ---------- Botones ---------- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.5rem 1.5rem;
   border: none;
-  border-radius: 8px;
-  font-size: 1rem;
+  border-radius: 999px;
+  background-color: var(--color-principal);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
 }
-.detalle{
+
+.boton:hover {
+  background-color: var(--color-principal-oscuro);
+}
+
+.boton:disabled {
+  background-color: var(--color-tarjeta);
+  color: #857167;
+  cursor: not-allowed;
+}
+
+/* ---------- Detalle de producto ---------- */
+
+.detalle {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
+  align-items: center;
+  gap: 2.5rem;
 }
+
 .detalle img {
+  display: block;
   width: 100%;
-  border-radius: 12px;
-  
+  border-radius: 28px;
+}
+
+.detalle > div {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.contador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contador span {
+  min-width: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Pie de página ---------- */
+
+.pie {
+  padding: 2rem 1.5rem;
+  background-color: var(--color-principal);
+  color: white;
+  text-align: center;
+}
+
+.pie__titulo {
+  margin-bottom: 0.25rem;
+  font-family: var(--fuente-titulos);
+  font-size: 1.3rem;
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 700px) {
+  .header {
+    justify-content: center;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .logo {
+    width: 48px;
+    height: 48px;
+  }
+
+  .navbar {
+    justify-content: center;
+  }
+
+  .navbar a {
+    padding: 0.4rem 0.7rem;
+  }
 }

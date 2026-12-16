@@ -2,7 +2,7 @@ import ItemDetailContainer from './components/ItemDetailContainer';
 import { Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import ItemListContainer from './components/ItemListContainer';
-
+import Footer from './components/Footer';
 
 function App() {
   return (
@@ -14,6 +14,7 @@ function App() {
         <Route path="/producto/:id" element={<ItemDetailContainer />} />
         <Route path="*" element={<h2>No encontramos esta página</h2>} />
       </Routes>
+      <footer />
     </div>
   );
 }
