@@ -35,7 +35,10 @@ function Cart() {
 
       <div className="carrito-total">
         <p className="precio">Total: ${precioTotal.toLocaleString('es-AR')}</p>
-        <button className="boton" onClick={vaciarCarrito}>Vaciar carrito</button>
+        <div className="acciones">
+          <button className="boton" onClick={vaciarCarrito}>Vaciar carrito</button>
+          <Link to="/checkout" className="boton">Finalizar compra</Link>
+        </div>
       </div>
     </main>
   );
