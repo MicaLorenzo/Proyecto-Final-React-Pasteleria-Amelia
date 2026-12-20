@@ -15,13 +15,13 @@ E-commerce de tortas, tartas y postres artesanales. Es el proyecto final del cur
 1. Clonar el repositorio:
 
 ```bash
-git clone https://github.com/MicaLorenzo/pasteleria-amelia.git
+git clone https://github.com/MicaLorenzo/Proyecto-Final-React-Pasteleria-Amelia.git
 ```
 
 2. Entrar a la carpeta:
 
 ```bash
-cd pasteleria-amelia
+cd Proyecto-Final-React-Pasteleria-Amelia
 ```
 
 3. Instalar las dependencias:
