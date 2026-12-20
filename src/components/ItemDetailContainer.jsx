@@ -28,6 +28,7 @@ function ItemDetailContainer() {
       <div>
         <h2>{producto.nombre}</h2>
         <p>{producto.descripcion}</p>
+        <p>{producto.unidad}</p>
         <p className="precio">${producto.precio.toLocaleString('es-AR')}</p>
         <p>Stock disponible: {disponible}</p>
 
