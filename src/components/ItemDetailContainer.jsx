@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '../firebase/config';
 import { useCart } from '../context/CartContext';
@@ -8,9 +8,18 @@ import ItemCount from './ItemCount';
 function ItemDetailContainer() {
   const { id } = useParams();
   const { carrito, agregarProducto } = useCart();
+  const navigate = useNavigate();
   const [producto, setProducto] = useState(null);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
+
+  function volver() {
+    if (window.history.state?.idx > 0) {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
+  }
 
   useEffect(() => {
     setCargando(true);
@@ -57,6 +66,9 @@ function ItemDetailContainer() {
     <main className="catalogo detalle">
       <img src={producto.imagen} alt={producto.nombre} />
       <div>
+        <button type="button" className="boton-volver" onClick={volver}>
+          ← Volver
+        </button>
         <h2>{producto.nombre}</h2>
         <p>{producto.descripcion}</p>
         <p>{producto.unidad}</p>

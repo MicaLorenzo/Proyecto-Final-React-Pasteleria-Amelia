@@ -1,11 +1,14 @@
-import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { useLocation, useNavigationType, useParams } from 'react-router-dom';
 import { collection, getDocs, query, where } from 'firebase/firestore';
 import { db } from '../firebase/config';
+import { guardarScroll, leerScroll } from '../scrollMemoria';
 import Item from './Item';
 
 function ItemListContainer() {
   const { categoria } = useParams();
+  const { pathname } = useLocation();
+  const tipoNavegacion = useNavigationType();
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState('');
@@ -26,6 +29,23 @@ function ItemListContainer() {
       .catch(() => setError('No pudimos cargar los productos. Probá recargar la página.'))
       .finally(() => setCargando(false));
   }, [categoria]);
+
+  useLayoutEffect(() => {
+    if (cargando) return;
+
+    function anotar() {
+      guardarScroll(pathname, window.scrollY);
+    }
+
+    window.addEventListener('scroll', anotar);
+    return () => window.removeEventListener('scroll', anotar);
+  }, [pathname, cargando]);
+
+  useEffect(() => {
+    if (!cargando && tipoNavegacion === 'POP') {
+      window.scrollTo(0, leerScroll(pathname));
+    }
+  }, [cargando, tipoNavegacion, pathname]);
 
   return (
     <main className="catalogo">

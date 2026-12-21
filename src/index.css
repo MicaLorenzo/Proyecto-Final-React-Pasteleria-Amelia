@@ -401,3 +401,13 @@ p {
   font-weight: 700;
   overflow-wrap: anywhere;
 }
+.boton-volver {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-texto);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
