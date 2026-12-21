@@ -15,7 +15,7 @@ function Navbar() {
 
       {usuario ? (
         <>
-          <span className="sesion">Hola, {usuario.displayName || usuario.email}</span>
+          <span className="sesion">Hola, {usuario.displayName || usuario.email.split('@')[0]}</span>
           <button type="button" onClick={cerrarSesion}>Salir</button>
         </>
       ) : (

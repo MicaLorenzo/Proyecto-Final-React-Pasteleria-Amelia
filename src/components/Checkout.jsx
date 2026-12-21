@@ -1,18 +1,24 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { db } from '../firebase/config';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
+import Login from './Login';
 
 function Checkout() {
-  const { carrito, precioTotal } = useCart();
+  const { carrito, precioTotal, vaciarCarrito } = useCart();
+  const { usuario, cargandoUsuario } = useAuth();
   const [datos, setDatos] = useState({ nombre: '', telefono: '', direccion: '' });
   const [error, setError] = useState('');
-  const [listo, setListo] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [ordenId, setOrdenId] = useState('');
 
   function cambiar(evento) {
     setDatos({ ...datos, [evento.target.name]: evento.target.value });
   }
 
-  function enviar(evento) {
+  async function enviar(evento) {
     evento.preventDefault();
 
     if (!datos.nombre.trim() || !datos.telefono.trim() || !datos.direccion.trim()) {
@@ -21,7 +27,45 @@ function Checkout() {
     }
 
     setError('');
-    setListo(true);
+    setEnviando(true);
+
+    const orden = {
+      usuario: { id: usuario.uid, email: usuario.email },
+      comprador: {
+        nombre: datos.nombre.trim(),
+        telefono: datos.telefono.trim(),
+        direccion: datos.direccion.trim(),
+      },
+      productos: carrito.map((item) => ({
+        id: item.id,
+        nombre: item.nombre,
+        precio: item.precio,
+        cantidad: item.cantidad,
+      })),
+      total: precioTotal,
+      fecha: serverTimestamp(),
+    };
+
+    try {
+      const respuesta = await addDoc(collection(db, 'orders'), orden);
+      setOrdenId(respuesta.id);
+      vaciarCarrito();
+    } catch {
+      setError('No pudimos registrar tu compra. Tu carrito sigue guardado: probá de nuevo.');
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  if (ordenId) {
+    return (
+      <main className="catalogo">
+        <h2 className="titulo">¡Gracias por tu compra!</h2>
+        <p>Tu número de orden es:</p>
+        <p className="orden-id">{ordenId}</p>
+        <Link to="/" className="boton">Volver al inicio</Link>
+      </main>
+    );
   }
 
   if (carrito.length === 0) {
@@ -33,6 +77,24 @@ function Checkout() {
     );
   }
 
+  if (cargandoUsuario) {
+    return (
+      <main className="catalogo">
+        <p>Verificando tu sesión...</p>
+      </main>
+    );
+  }
+
+    if (!usuario) {
+    return (
+      <main>
+        <div className="contenedor">
+          <p className="aviso">Para finalizar la compra, iniciá sesión. Tu carrito se mantiene.</p>
+        </div>
+        <Login destino="/checkout" />
+      </main>
+    );
+  }
   return (
     <main className="catalogo">
       <h2 className="titulo">Finalizar compra</h2>
@@ -55,9 +117,10 @@ function Checkout() {
         </label>
 
         {error && <p className="error">{error}</p>}
-        {listo && <p>Datos completos. Falta conectar Firebase para guardar la orden.</p>}
 
-        <button type="submit" className="boton">Confirmar compra</button>
+        <button type="submit" className="boton" disabled={enviando}>
+          {enviando ? 'Registrando tu compra...' : 'Confirmar compra'}
+        </button>
       </form>
     </main>
   );

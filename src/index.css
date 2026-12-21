@@ -377,3 +377,27 @@ p {
   font-size: 0.9rem;
   overflow-wrap: anywhere;
 }
+.aviso {
+  padding: 1rem 1.25rem;
+  border-left: 5px solid var(--color-principal);
+  border-radius: 8px;
+  background-color: var(--color-resaltado);
+}
+.contenedor {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 2rem 1.25rem 0;
+}
+
+.orden-id {
+  display: block;
+  width: fit-content;
+  margin: 0.5rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background-color: var(--color-resaltado);
+  font-family: monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
