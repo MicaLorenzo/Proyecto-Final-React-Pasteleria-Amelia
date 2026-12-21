@@ -354,3 +354,26 @@ p {
   color: #a3392f;
   font-weight: 600;
 }
+/* ---------- Sesión ---------- */
+
+.navbar button {
+  padding: 0.5rem 0.9rem;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.navbar button:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.sesion {
+  align-self: center;
+  color: white;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
