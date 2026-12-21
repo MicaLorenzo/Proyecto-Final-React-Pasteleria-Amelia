@@ -1,13 +1,44 @@
+import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import productos from '../data/productos';
+import { doc, getDoc } from 'firebase/firestore';
+import { db } from '../firebase/config';
 import { useCart } from '../context/CartContext';
 import ItemCount from './ItemCount';
 
 function ItemDetailContainer() {
   const { id } = useParams();
   const { carrito, agregarProducto } = useCart();
+  const [producto, setProducto] = useState(null);
+  const [cargando, setCargando] = useState(true);
+  const [error, setError] = useState('');
 
-  const producto = productos.find((producto) => String(producto.id) === id);
+  useEffect(() => {
+    setCargando(true);
+    setError('');
+
+    getDoc(doc(db, 'productos', id))
+      .then((documento) => {
+        setProducto(documento.exists() ? { id: documento.id, ...documento.data() } : null);
+      })
+      .catch(() => setError('No pudimos cargar el producto. Probá recargar la página.'))
+      .finally(() => setCargando(false));
+  }, [id]);
+
+  if (cargando) {
+    return (
+      <main className="catalogo">
+        <p>Cargando producto...</p>
+      </main>
+    );
+  }
+
+  if (error) {
+    return (
+      <main className="catalogo">
+        <p className="error">{error}</p>
+      </main>
+    );
+  }
 
   if (!producto) {
     return (
